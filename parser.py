@@ -58,5 +58,11 @@ while OPEN:
         print("Path found!")
         break
 
-    neighbour = ?
-
+    #Get all neighbours of current
+    #Check whether each neighbour is traversable
+    #Skip neighbours already CLOSED 
+    #Calculate the g-score:
+    #g_tenative = g(current) + distance(current,neighbour)
+    #Check whether this is better rout to that neighbour
+    #If it is better, update its g-score, f-score, and parent
+    #Add it to OPEN if it isn't already there
