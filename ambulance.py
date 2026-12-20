@@ -15,12 +15,18 @@ class Ambulance:
             f"status={self.status!r}, current_emergency={self.current_emergency!r}, hospita_id={self.hospital_id})"
         )
 
-def creating_ambulances(hospitals, number=12):
+def creating_ambulances(hospitals, per_hospital=2):
     ambulances = []
+    ambulance_id = 1
 
-    for i in range(number):
-        hospital = hospitals[i % len(hospitals)]
-        ambulance = Ambulance(ambulance_id=i+1, hospital_node=hospital.location, hospital_id=hospital.id)
-        ambulances.append(ambulance)
+    for hospital in hospitals:
+        for _ in range(per_hospital):
+            ambulance = Ambulance(
+                ambulance_id=ambulance_id,
+                hospital_node=hospital.location,
+                hospital_id=hospital.id
+            )
+            ambulances.append(ambulance)
+            ambulance_id += 1
     return ambulances
 

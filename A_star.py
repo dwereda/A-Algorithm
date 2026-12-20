@@ -2,10 +2,7 @@ import math
 
 import osmnx as ox
 
-def astar(start, end):
-
-    G = ox.load_graphml("data/siedlce.graphml")
-
+def astar(start, end, G):
     OPEN = set()
     CLOSED = set()
 
